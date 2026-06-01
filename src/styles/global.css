@@ -56,8 +56,8 @@ a {
 
 .spin-prop {
 	animation: spin360 7s linear infinite;
-	transform-box: view-box;
-	transform-origin: 50% 50%;
+	transform-box: fill-box;
+	transform-origin: center;
 }
 
 @keyframes spin360 {
