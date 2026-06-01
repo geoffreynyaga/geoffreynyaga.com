@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 ---
 
 <!doctype html>
@@ -9,12 +12,9 @@ import '../styles/global.css';
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={plexMono400} as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<meta
 			name="description"
