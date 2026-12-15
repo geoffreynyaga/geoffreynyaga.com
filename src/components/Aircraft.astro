@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string }
+const { href } = Astro.props;
+---
+
+<!-- Schematic projections based on the twin-engine aircraft pictured in Kenya-One's README.
+     Coordinates are illustrative, not design dimensions. -->
+<figure>
+	<svg class="sheet" viewBox="0 0 620 492" role="img" aria-labelledby="aircraft-title">
+		<title id="aircraft-title">Kenya-One twin-engine aircraft, schematic plan and front elevation</title>
+		<defs>
+			<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+				<path d="M0 0V5" stroke-width=".7" opacity=".65"/>
+			</pattern>
+			<g id="half-plan">
+				<path d="M326 144 574 170Q584 172 585 178V218Q585 221 579 221L325 228Z" fill="url(#hatch)"/>
+				<path class="thin" d="M333 157 585 181M331 205 585 204M449 205V224M455 205V224M569 204V221M578 171V221M412 207V225M424 208V225"/>
+				<path class="thin dashed" d="M332 170 585 188M332 194 585 198"/>
+				<path d="M317 319 403 329Q408 330 408 334V351L315 353Z"/>
+				<path class="thin" d="M321 343 408 342M400 330V351"/>
+				<path fill="var(--paper)" d="M376 113Q373 116 372 130L371 182Q373 203 382 222L386 228 391 222Q401 202 401 182L400 130Q399 116 396 113Z"/>
+				<path d="M380 109Q382 97 386 95Q390 97 392 109ZM375 120H397M372 136H400M371 161Q386 165 401 161M375 203H397"/>
+				<path class="thin" d="M379 136V161M393 136V161M380 173h12m-12 4h12m-12 4h12M341 111H431M342 109H430"/>
+				<path class="axis" d="M386 83V242"/>
+			</g>
+			<g id="half-front">
+				<path d="M329 439 579 421Q587 421 585 424L329 447M332 412 406 407 409 409 330 416"/>
+				<path class="thin" d="M433 435 580 423M344 442 367 440"/>
+				<path fill="var(--paper)" d="M371 435q0-16 15-16t15 16q0 15-15 15t-15-15Z"/>
+				<path d="M376 446v15l-3 5m7-17v12l3 4M374 459l7-6"/>
+				<rect x="373" y="461" width="9" height="15" rx="4" fill="url(#hatch)"/>
+				<path class="axis" d="M386 384V484M335 434H437"/>
+				<circle cx="386" cy="434" r="44" class="thin dashed" />
+				<g transform="translate(386 434) rotate(18)">
+					{[0,120,240].map(angle => <path transform={'rotate('+angle+')'} d="M-1-5Q-6-26-2-43L1-43Q5-37 1-5Z" fill="var(--paper)"/>)}
+					<circle r="5" fill="var(--paper)" />
+					<circle r="2"/>
+				</g>
+			</g>
+		</defs>
+		<g class="axis">
+			<path d="M310 35V489M10 196H610M193 339H427M14 438H606"/>
+			<path class="thin" d="M35 229V433M585 229V433M234 242V387M386 242V387"/>
+		</g>
+		<g class="dimension">
+			<path d="M35 166V12M585 166V12M35 22H249M371 22H585"/>
+			<path fill="currentColor" stroke="none" d="M35 22l11-3v6zM585 22l-11 3v6z"/>
+			<text x="310" y="26" text-anchor="middle">WINGSPAN b</text>
+		</g>
+		<use href="#half-plan" />
+		<use href="#half-plan" transform="translate(620 0) scale(-1 1)" />
+		<path fill="var(--paper)" d="M310 55Q335 82 335 127V185C335 230 323 275 318 324L314 355Q310 362 306 355L302 324C297 275 285 230 285 185V127Q285 82 310 55Z"/>
+		<path d="M289 111Q310 94 331 111L328 129Q310 119 292 129ZM310 103V124M288 131l5 3v19h-5ZM332 131l-5 3v19h5ZM288 158h5v17h-5ZM332 158h-5v17h5ZM288 180h5v14l-4 3ZM332 180h-5v14l4 3Z" fill="url(#hatch)"/>
+		<path class="thin" d="M291 86Q310 78 329 86M285 142H335M287 209Q310 215 333 209M290 230Q310 235 330 230M296 269Q310 273 324 269M302 315H318"/>
+		<path d="M310 291Q317 307 310 360Q303 307 310 291Z"/>
+		<path class="axis" d="M310 44V368"/>
+		<g class="dimension">
+			<path d="M486 188 519 263H594"/>
+			<circle cx="486" cy="188" r="2.5" fill="currentColor"/>
+			<text x="594" y="281" text-anchor="end">WING AREA S</text>
+		</g>
+		<use href="#half-front"/>
+		<use href="#half-front" transform="translate(620 0) scale(-1 1)" />
+		<path d="M307 406 309 379H311L313 406M306 456V470M312 456V469M305 463 314 466"/>
+		<path fill="var(--paper)" d="M310 402Q334 402 335 433Q335 457 310 457Q285 457 285 433Q286 402 310 402Z"/>
+		<path d="M290 423Q292 407 308 407V422ZM330 423Q328 407 312 407V422Z" fill="url(#hatch)"/>
+		<rect x="305" y="467" width="10" height="15" rx="4" fill="url(#hatch)"/>
+		<path class="axis" d="M310 377V488M25 482H595"/>
+	</svg>
+	<figcaption>
+		<a href={href}>Fig. 01 / Kenya-One <Icon name="external" size={14} /></a>
+		<span>Plan &amp; front elevation</span>
+		<span>Not to scale</span>
+	</figcaption>
+</figure>
+
+<style>
+	figure { margin: 0; color: var(--blue); }
+	.sheet {
+		display: block;
+		width: 100%;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.35;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.thin { stroke-width: .8; }
+	.axis { stroke-width: .8; stroke-dasharray: 12 4 2 4; opacity: .58; }
+	.dashed { stroke-dasharray: 4 4; }
+	.dimension { color: var(--rust); stroke-width: .9; }
+	text { stroke: none; fill: currentColor; font: 14px var(--mono); letter-spacing: .07em; }
+	figcaption {
+		display: flex;
+		align-items: stretch;
+		margin: 1rem auto 0;
+		width: fit-content;
+		border: 1px solid var(--hair);
+		font: 11px/1.3 var(--mono);
+		letter-spacing: .06em;
+		text-transform: uppercase;
+	}
+	figcaption > * { padding: 9px 12px; display: flex; gap: .5rem; align-items: center; }
+	span { border-left: 1px solid var(--hair); color: var(--muted); }
+	a:hover { background: #ffffff75; }
+	@media (max-width: 1120px) {
+		figcaption { font-size: 10px; }
+		figcaption > * { padding: 8px; }
+		span:last-child { display: none; }
+		text { font-size: 17px; }
+	}
+	@media (max-width: 540px) {
+		.sheet { width: 108%; margin-left: -4%; stroke-width: 1.7; }
+		figcaption { width: 100%; }
+		figcaption > * { flex: 1; justify-content: center; }
+	}
+</style>

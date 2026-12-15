@@ -1,0 +1,41 @@
+<svg viewBox="-112 -112 224 224" fill="none" stroke="currentColor" aria-hidden="true">
+	<circle r="100" stroke-width=".7" stroke-dasharray="3 5" />
+	<circle r="82" />
+	{Array.from({length: 9}, (_, i) => (
+		<g transform={'rotate('+i*40+')'}>
+			<rect x="-12" y="-90" width="24" height="46" rx="6" />
+			<path d="M-12-82H12M-12-74H12M-12-66H12M-12-58H12M-12-50H12" stroke-width=".6" />
+		</g>
+	))}
+	<circle r="42"/><circle r="32"/>
+	{Array.from({length: 12}, (_, i) => (
+		<circle transform={'rotate('+i*30+')'} cy="-37" r="1.8" stroke-width=".7"/>
+	))}
+	<g class="propeller">
+		{[0,120,240].map(angle => (
+			<path transform={'rotate('+angle+')'} d="M0 0C11-34 12-78 3-104C0-108-3-108-7-104C-12-78-10-34 0 0Z"/>
+		))}
+		<circle r="13"/><circle r="5"/>
+	</g>
+</svg>
+
+<style>
+	svg {
+		position: absolute;
+		width: clamp(185px, 22vw, 320px);
+		top: -48px;
+		left: -65px;
+		pointer-events: none;
+		color: var(--blue);
+		opacity: .15;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.propeller {
+			transform-box: view-box;
+			transform-origin: center;
+			animation: turn 12s linear infinite;
+		}
+		@keyframes turn { to { transform: rotate(360deg); } }
+	}
+	@media(max-width: 800px) { svg { left: auto; right: -62px; top: -66px; } }
+</style>

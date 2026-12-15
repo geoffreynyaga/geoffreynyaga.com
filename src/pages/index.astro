@@ -1,528 +1,232 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Aircraft from '../components/Aircraft.astro';
+import DroneSequence from '../components/DroneSequence.astro';
+import Icon from '../components/Icon.astro';
+import Radial from '../components/Radial.astro';
 
-const navItems = [
-	{ id: 'about', label: 'About' },
-	{ id: 'work', label: 'Work' },
-	{ id: 'projects', label: 'Projects' },
-	{ id: 'blog', label: 'Blog' },
-	{ id: 'youtube', label: 'YouTube' },
-	{ id: 'cv', label: 'CV' },
-];
+const github = 'https://github.com/geoffreynyaga';
+const channel = 'https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg';
+const kenyaOne = github + '/Kenya-One-Project';
+const kuraZetu = 'https://kurazetu.com/';
+const nav = ['About', 'Work', 'Drones', 'Projects', 'YouTube', 'Media'];
 
-const workItems = [
-	{
-		category: 'ENTERPRISE',
-		title: 'KTDA Bursary System',
-		number: 'WRK-01',
-		description:
-			"Digital bursary management for Kenya's largest tea cooperative, serving thousands of farmer families.",
-		stack: 'Django / GeoDjango / PostgreSQL',
-	},
-	{
-		category: 'AVIATION',
-		title: 'Anga-UTM',
-		number: 'WRK-02',
-		description:
-			'Unmanned Traffic Management system for drone operations, enabling safe integration into national airspace.',
-		stack: 'Full-stack / Geospatial APIs',
-	},
-	{
-		category: 'AI',
-		title: 'Precision Drone Data',
-		number: 'WRK-03',
-		description:
-			'AI-driven analysis platform for drone imagery, powering agricultural and infrastructure insights.',
-		stack: 'Python / TensorFlow / Computer Vision',
-	},
-];
-
+// Images from the projects’ public READMEs.
 const projects = [
 	{
-		name: 'Yiakunte',
-		description: 'Cultural heritage preservation app for endangered Kenyan languages',
-		tag: 'Python / Django',
-		url: 'https://github.com/geoffreynyaga/Yiakunte',
+		title: 'Multipass Run', image: 'multipass-run', width: 506, height: 842,
+		alt: 'VS Code sidebar with options to create an Ubuntu instance',
+		copy: 'I built a VS Code extension to manage virtual machines from the sidebar.',
+		url: github + '/multipass-run',
 	},
 	{
-		name: 'Kenya-One',
-		description: 'Aircraft conceptual design software for aerospace engineering',
-		tag: 'Aeronautical Eng',
-		url: 'https://github.com/geoffreynyaga/Kenya-One-Project',
-	},
-	{ name: 'Addiction', description: 'Recovery support and tracking application', tag: 'React Native' },
-	{ name: 'GoodChoice', description: 'Decision-making assistance tool', tag: 'Full-stack' },
-	{ name: 'EDT', description: 'Educational development tracker', tag: 'Django / React' },
-];
-
-const posts = [
-	{
-		date: '2026 / 05',
-		category: 'AVIATION',
-		title: 'Designing Anga-UTM: integrating drones into national airspace',
-		excerpt:
-			'Notes on modelling airspace, conflict detection and the geospatial backend behind a UTM system.',
+		title: 'Kura Zetu', image: 'kura-zetu', width: 1100, height: 669,
+		alt: 'Kura Zetu’s home page with a polling station search',
+		copy: 'Find your polling station and check its results.',
+		url: kuraZetu,
 	},
 	{
-		date: '2026 / 03',
-		category: 'GEOSPATIAL',
-		title: 'GeoDjango in production: spatial queries that scale',
-		excerpt:
-			'PostGIS indexes, query shapes and the gotchas I hit serving spatial data to thousands of users.',
+		title: 'Anga-UTM', image: 'anga-utm', width: 762, height: 442,
+		alt: 'Drone flight plan and airspace boundaries on a map of Nairobi',
+		copy: 'I built a tool for drone pilots to plot flights and request approval.',
+		url: github + '/ANGA-UTM',
 	},
 	{
-		date: '2026 / 02',
-		category: 'BACKEND',
-		title: 'Testing Django + DRF properly with pytest',
-		excerpt: 'A pragmatic test setup for Django REST Framework APIs - fixtures, factories and fast feedback.',
-	},
-	{
-		date: '2025 / 12',
-		category: 'INTEGRATIONS',
-		title: 'Talking to the M-Pesa Daraja API from Django',
-		excerpt: 'STK push, callbacks and the production details the docs leave out.',
+		title: 'Kenya-One', image: 'kenya-one', width: 960, height: 495,
+		alt: 'The twin-engine aircraft that inspired the drawing above',
+		copy: 'Compare estimates of an aeroplane’s take-off weight.',
+		url: kenyaOne,
 	},
 ];
 
-const channel = 'https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg';
-const videos = [
-	{ title: 'Django & React Native: Ploti App 16', kind: 'Tutorial', url: 'https://www.youtube.com/watch?v=D_VCJn_0Ook' },
-	{ title: 'Pytest, Django & DRF', kind: 'Playlist', url: 'https://www.youtube.com/playlist?list=PLP1DxoSC17LZTTzgfq0Dimkm6eWJQC9ki' },
-	{ title: 'M-Pesa Daraja API', kind: 'Playlist', url: 'https://www.youtube.com/playlist?list=PLP1DxoSC17LaBjsqv_9TfxjP8Q44J5mOx' },
+const lessons = [
+	['M-Pesa payments with the Daraja API', 'https://www.youtube.com/playlist?list=PLP1DxoSC17LaBjsqv_9TfxjP8Q44J5mOx'],
+	['Testing Django REST APIs with pytest', 'https://www.youtube.com/playlist?list=PLP1DxoSC17LZTTzgfq0Dimkm6eWJQC9ki'],
 ];
 
-const capabilities = [
-	'Full-stack product engineering',
-	'Geospatial / GIS systems - GeoDjango, PostGIS',
-	'Drone & UTM systems',
-	'AI & computer vision',
-	'Technical writing & teaching',
+const media = [
+	{
+		source: 'Logistics Update Africa', year: '2017',
+		title: 'New face of air cargo innovation',
+		detail: 'My first time on a plane was a trip to Abu Dhabi to present my drone traffic management concept at the IATA Air Cargo Innovation Awards.',
+		url: 'https://www.logupdateafrica.com/new-face-of-innovation-air-cargo',
+	},
+	{
+		source: 'ChinAfrica', year: '2021',
+		title: 'Up, Up and Away',
+		detail: 'I spoke about the challenges of spraying crops by hand and flew a drone over a farm in Githunguri.',
+		url: 'https://www.chinafrica.cn/Homepage/202112/t20211217_800270294.html',
+	},
+	{
+		source: 'DjangoCon Africa', year: '2025',
+		title: 'Getting into open source through documentation',
+		detail: 'Sharon Koech and I showed how to make a first contribution through the Open Documentation Academy.',
+		url: 'https://2025.djangocon.africa/schedule/session/open-the-door-to-open-source-welcome-to-the-open-documentation-academy/',
+	},
 ];
 
 const footerLinks = [
-	{ label: 'Website', url: 'https://geoffreynyaga.com' },
-	{ label: 'GitHub', url: 'https://github.com/geoffreynyaga' },
-	{ label: 'YouTube', url: channel },
-	{ label: 'LinkedIn', url: 'https://linkedin.com/in/geoffreynyaga' },
-	{ label: 'Twitter', url: 'https://twitter.com/geoffreynyaga' },
-	{ label: 'Instagram', url: 'https://instagram.com/nyagageoffrey' },
+	['Website', 'https://geoffreynyaga.com'],
+	['GitHub', github],
+	['YouTube', channel],
+	['Twitter', 'https://twitter.com/geoffreynyaga'],
+	['Instagram', 'https://www.instagram.com/nyagageoffrey/'],
 ];
-
-const cylinders = Array.from({ length: 9 });
-const bolts = Array.from({ length: 12 });
-const fanLines = Array.from({ length: 11 });
 ---
 
 <Layout>
-	<header class="nav">
-		<div class="nav-inner">
-			<a class="nav-logo" href="#top" aria-label="Geoffrey Nyaga home">
-				<span class="nav-mark">GN</span>
-				<span class="mono nav-mark-sub">ENGINEERING &amp; SOFTWARE</span>
+	<header>
+		<div class="wrap bar">
+			<a class="brand" href="#top" aria-label="Geoffrey Nyaga home">
+				GN <span>Engineering &amp; Software</span>
 			</a>
-			<nav class="nav-links mono" aria-label="Primary navigation">
-				{navItems.map((item) => <a href={`#${item.id}`} data-nav={item.id}>{item.label}</a>)}
-				<a class="nav-ext" href="https://github.com/geoffreynyaga" target="_blank" rel="noreferrer">GitHub &nearr;</a>
+			<button id="toggle" aria-expanded="false" aria-controls="sections">
+				Menu <Icon name="menu" size={22} /><Icon name="close" size={22} />
+			</button>
+			<nav id="sections" aria-label="Sections">
+				{nav.map(label => <a href={'#' + label.toLowerCase()}>{label}</a>)}
+				<a class="outbound" href={github}>GitHub <Icon name="external" size={14} /></a>
 			</nav>
 		</div>
 	</header>
 
 	<main>
-		<section class="hero" id="top" aria-label="Portfolio introduction">
-			<div class="grid-bg"></div>
-			<div class="hero-art" aria-hidden="true">
-				<div class="art art--wave reveal-art" style="--art-op: .26">
-					<svg class="mt" viewBox="0 0 540 320" stroke-width="1.5">
-						<g transform="translate(10 160)">
-							<path d="M520 0 C300 -22,150 -72,40 -150 L4 -150 L0 0 L4 150 L40 150 C150 72,300 22,520 0 Z"></path>
-							<path d="M520 0 L0 0" stroke-width="0.9" stroke-dasharray="7 5"></path>
-							<path d="M150 24 C120 60,96 96,70 132" stroke-width="0.9"></path>
-							<path d="M150 -24 C120 -60,96 -96,70 -132" stroke-width="0.9"></path>
-							<line x1="380" y1="-13" x2="380" y2="13" stroke-width="0.9"></line>
-							<line x1="260" y1="-30" x2="260" y2="30" stroke-width="0.9"></line>
-							<line x1="140" y1="-58" x2="140" y2="58" stroke-width="0.9"></line>
-						</g>
-					</svg>
-				</div>
-				<div class="art art--prop reveal-art" style="--art-op: .2">
-					<svg class="mt" viewBox="0 0 224 224" stroke-width="1.4">
-						<g transform="translate(112,112)">
-							<circle cx="0" cy="0" r="104" stroke-width="0.8" stroke-dasharray="2 8"></circle>
-							<g class="spin-prop">
-								{[0, 120, 240].map((angle) => (
-									<path transform={`rotate(${angle})`} d="M0 0 C 13 -32, 16 -74, 5 -100 C 0 -106, -5 -106, -9 -100 C -16 -74, -12 -32, 0 0 Z"></path>
-								))}
-								<circle cx="0" cy="0" r="15"></circle>
-								<circle cx="0" cy="0" r="6"></circle>
-							</g>
-						</g>
-					</svg>
-				</div>
-				<div class="art art--dim reveal-art" style="--art-op: .5">
-					<svg class="mt" viewBox="0 0 330 24" stroke-width="1" style="color: var(--red)">
-						<line x1="2" y1="14" x2="328" y2="14"></line>
-						<path d="M2 14 l8 -4 v8 z" fill="currentColor" stroke="none"></path>
-						<path d="M328 14 l-8 -4 v8 z" fill="currentColor" stroke="none"></path>
-						<text x="165" y="9" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-family="'IBM Plex Mono', monospace" letter-spacing="1">b = 16.9 m</text>
-					</svg>
-				</div>
-				<div class="art art--cross reveal-art" style="--art-op: .34">
-					<svg class="mt" viewBox="0 0 44 44" stroke-width="1" style="color: var(--ink)">
-						<line x1="22" y1="2" x2="22" y2="42"></line>
-						<line x1="2" y1="22" x2="42" y2="22"></line>
-					</svg>
-				</div>
-				<div class="mono fig fig--hero reveal-art" style="--art-op: .5">FIG.01 / OGEE DELTA / WAVERIDER</div>
-			</div>
-
-			<div class="hero-inner">
-				<div class="mono tag reveal">DRAWING No. GN-001 / REV 2.4</div>
-				<h1 class="hero-name reveal">Geoffrey Nyaga</h1>
-				<div class="chips reveal">
-					<span class="mono chip">AERONAUTICAL ENG.</span>
-					<span class="mono chip">SOFTWARE DEV</span>
-					<span class="mono chip">TECHNICAL AUTHOR</span>
-					<span class="mono chip">YOUTUBER</span>
-				</div>
-				<p class="hero-lede reveal">
-					Designing from airframe to interface - I design aircraft, manufacture and operate drones, and
-					author open-source documentation, building practical AI and geospatial systems for real African
-					operating environments. I share the engineering along the way on YouTube.
-				</p>
-				<div class="hero-cta reveal">
-					<a class="btn btn--fill" href="#projects">View Projects</a>
-					<a class="btn" href="#blog">Read the Blog</a>
-					<a class="btn" href="https://github.com/geoffreynyaga" target="_blank" rel="noreferrer">GitHub &nearr;</a>
-				</div>
-			</div>
-
-			<div class="titleblock mono reveal" aria-hidden="true">
-				<div class="tb-row">
-					<div class="tb-cell"><div class="tb-k">PROJECT</div><div class="tb-v">PORTFOLIO</div></div>
-					<div class="tb-cell"><div class="tb-k">LOCATION</div><div class="tb-v">NAIROBI, KE</div></div>
-				</div>
-				<div class="tb-row">
-					<div class="tb-cell"><div class="tb-k">DISCIPLINE</div><div class="tb-v">AERO / SW / GEO</div></div>
-					<div class="tb-cell"><div class="tb-k">SCALE</div><div class="tb-v">1 : 1</div></div>
-				</div>
-				<div class="tb-row tb-full">
-					<div class="tb-cell"><div class="tb-k">DRAWN BY</div><div class="tb-v">G. NYAGA &nbsp;/&nbsp; SHEET 01 OF 06</div></div>
-				</div>
-			</div>
-
-			<a class="scrollcue mono" href="#about">&darr; SCROLL</a>
-		</section>
-
-		<section class="sec sec--about" id="about">
-			<div class="art art--airfoil reveal-art" style="--art-op: .16" aria-hidden="true">
-				<svg class="mt" viewBox="0 0 220 150" stroke-width="1.5">
-					<path d="M10 54 C72 30,150 32,210 54 C148 80,72 78,10 54 Z"></path>
-					<path d="M10 54 C72 40,140 42,210 54" stroke-width="0.9"></path>
-					<line x1="10" y1="54" x2="210" y2="54" stroke-width="0.8" stroke-dasharray="6 5"></line>
-					<path d="M22 122 C80 102,158 104,206 124 C150 144,86 142,22 122 Z"></path>
-					<line x1="22" y1="122" x2="206" y2="123" stroke-width="0.8" stroke-dasharray="6 5"></line>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">02 / PROFILE</span>
-					<h2 class="sec-title">About</h2>
-				</div>
-				<div class="about-grid">
-					<div class="about-copy reveal">
-						<p>I'm a software engineer with a background in aeronautical engineering, AI and geospatial technology. I focus on building full-stack products and technology for real-world African challenges.</p>
-						<p>When I'm not coding, I'm organising tech events, creating content on YouTube, and contributing to open-source communities.</p>
-					</div>
-					<div class="about-specs reveal">
-						<div class="spec">
-							<div class="mono spec-k">STACK</div>
-							<div class="spec-v">Python, Django, TypeScript, React, React Native</div>
-						</div>
-						<div class="spec">
-							<div class="mono spec-k">FOCUS</div>
-							<div class="spec-v">AI, Geospatial, Drone Systems, Full-stack</div>
-						</div>
-						<div class="spec">
-							<div class="mono spec-k">COMMUNITY</div>
-							<div class="spec-v">DjangoCon Africa, Ubucon Africa, Ubucon Kenya</div>
-						</div>
+		<section id="top" aria-label="Introduction">
+			<div class="wrap hero">
+				<div class="identity">
+					<div class="notation">Drawing No. GN-001</div>
+					<h1>Geoffrey Nyaga</h1>
+					<p>Aircraft designer, software engineer and technical author.</p>
+					<div class="actions">
+						<a class="primary" href="#work">See my work <Icon name="arrow" /></a>
+						<a href="#youtube">Watch Kenyan Engineer <Icon name="play" size={17} /></a>
 					</div>
 				</div>
+				<Aircraft href={kenyaOne} />
 			</div>
 		</section>
 
-		<section class="sec sec--work" id="work">
-			<div class="art art--lambda reveal-art" style="--art-op: .14" aria-hidden="true">
-				<svg class="mt" viewBox="0 0 320 300" stroke-width="1.5">
-					<g transform="translate(10 150)">
-						<path d="M300 0 L26 -140 L96 -64 L58 0 L96 64 L26 140 Z"></path>
-						<path d="M300 0 L58 0" stroke-width="0.9" stroke-dasharray="7 5"></path>
-						<path d="M210 -32 L150 -62 M210 32 L150 62" stroke-width="0.9"></path>
-					</g>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">03 / BUILD LOG</span>
-					<h2 class="sec-title">Selected Work</h2>
-				</div>
-				<div class="work-grid">
-					{workItems.map((item) => (
-						<article class="card reveal">
-							<div class="card-top mono">
-								<span class="card-cat">{item.category}</span>
-								<span class="card-no">{item.number}</span>
-							</div>
-							<h3 class="card-title">{item.title}</h3>
-							<p class="card-desc">{item.description}</p>
-							<div class="mono card-stack">{item.stack}</div>
-						</article>
-					))}
+		<section id="about">
+			<div class="wrap">
+				<div class="section-heading"><span class="notation">02 / Profile</span><h2>About</h2></div>
+				<div class="about">
+					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href={kenyaOne}>Kenya-One</a>, an open-source project that began in the Aerospace Department at the Technical University of Kenya.</p>
+					<p>I also work on <a href={kuraZetu}>Kura Zetu</a>, where Kenyans can check election results from their polling stations. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
 				</div>
 			</div>
 		</section>
 
-		<section class="sec sec--projects" id="projects">
-			<div class="art art--cranked reveal-art" style="--art-op: .13" aria-hidden="true">
-				<svg class="mt" viewBox="0 0 380 320" stroke-width="1.5">
-					<g transform="translate(10 160)">
-						<path d="M360 0 L205 -58 L60 -150 L26 -150 L0 0 L26 150 L60 150 L205 58 Z"></path>
-						<path d="M360 0 L0 0" stroke-width="0.9" stroke-dasharray="7 5"></path>
-						<path d="M250 -16 L300 -64 L320 -60 L268 -14 Z" stroke-width="1"></path>
-						<path d="M250 16 L300 64 L320 60 L268 14 Z" stroke-width="1"></path>
-					</g>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">04 / DRAWINGS</span>
-					<h2 class="sec-title">Projects</h2>
-				</div>
-				<div class="proj-list">
-					{projects.map((project, index) => (
-						project.url ? (
-							<a class="proj-row proj-row--link reveal" href={project.url} target="_blank" rel="noreferrer">
-								<span class="mono proj-idx">{String(index + 1).padStart(2, '0')}</span>
-								<span class="proj-name">{project.name}</span>
-								<span class="proj-desc">{project.description}</span>
-								<span class="mono proj-tag">{project.tag}</span>
-								<span class="proj-arrow">&nearr;</span>
-							</a>
-						) : (
-							<div class="proj-row reveal">
-								<span class="mono proj-idx">{String(index + 1).padStart(2, '0')}</span>
-								<span class="proj-name">{project.name}</span>
-								<span class="proj-desc">{project.description}</span>
-								<span class="mono proj-tag">{project.tag}</span>
-								<span class="proj-arrow"></span>
-							</div>
-						)
-					))}
-				</div>
+		<section id="work">
+			<div class="wrap">
+				<div class="section-heading"><span class="notation">03 / Build log</span><h2>Selected work</h2></div>
+				<article>
+					<h3><a href={kuraZetu}>Kura Zetu <Icon name="external" /></a></h3>
+					<p>Share results from your polling station and compare submissions. The open-source project tracks a citizen-led tally, independent of the official count.</p>
+				</article>
+				<article>
+					<h3><a href="https://documentation.ubuntu.com/multipass/latest/tutorial/getting-started/">Multipass <Icon name="external" /></a></h3>
+					<div>
+						<p>I replaced a missing menu option in the tutorial with <code>multipass shell</code>. I also updated the <a href="https://canonical.com/multipass/docs/latest/reference/command-line-interface/get/">command reference</a>.</p>
+						<p>In <a href="https://github.com/canonical/ulwazi/pull/252">Ulwazi</a>, the documentation theme, I hid the “On this page” menu when there are no subheadings.</p>
+					</div>
+				</article>
+				<article>
+					<h3><a href={kenyaOne}>Kenya-One <Icon name="external" /></a></h3>
+					<p>I use Kenya-One to estimate take-off weight and wing area. I’m exploring which assumptions change when designing drones instead of general aviation aircraft.</p>
+				</article>
 			</div>
 		</section>
 
-		<section class="sec sec--blog" id="blog">
-			<div class="art art--turbofan reveal-art" style="--art-op: .13" aria-hidden="true">
-				<svg class="mt" viewBox="0 0 380 170" stroke-width="1.5">
-					<path d="M40 58 C 110 30, 300 30, 360 54 L360 116 C 300 140, 110 140, 40 112 Z"></path>
-					<path d="M40 58 C 18 70, 18 100, 40 112" stroke-width="1.2"></path>
-					<path d="M40 85 L70 70 L70 100 Z" stroke-width="1"></path>
-					<g stroke="currentColor">
-						{fanLines.map((_, index) => {
-							const y = 44 + index * 9.4;
-							return <line x1="74" y1={y} x2="86" y2={y - 4} stroke-width="0.8"></line>;
-						})}
-					</g>
-					<path d="M150 66 L300 66 L322 85 L300 104 L150 104 Z" stroke-width="1.1"></path>
-					{[160, 172, 184, 196].map((x, index) => {
-						const h = 14 - index * 1.5;
-						return <line x1={x} y1={85 - h} x2={x} y2={85 + h} stroke-width="0.9"></line>;
-					})}
-					{[250, 262, 274, 286].map((x, index) => {
-						const h = 9 + index * 1.5;
-						return <line x1={x} y1={85 - h} x2={x} y2={85 + h} stroke-width="0.9"></line>;
-					})}
-					<path d="M210 74 L240 74 L240 96 L210 96 Z" stroke-width="0.9"></path>
-					<line x1="70" y1="85" x2="330" y2="85" stroke-width="0.8" stroke-dasharray="6 5"></line>
-					<path d="M300 78 L334 85 L300 92" stroke-width="1"></path>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">05 / FIELD NOTES</span>
-					<h2 class="sec-title">Blog</h2>
+		<DroneSequence />
+
+		<section id="projects">
+			<div class="wrap">
+				<div class="section-heading">
+					<span class="notation">05 / Drawings</span><h2>Projects</h2>
+					<a class="outbound" href={github}>More on GitHub <Icon name="external" /></a>
 				</div>
-				<div class="blog-list">
-					{posts.map((post) => (
-						<a class="blog-row reveal" href="#">
-							<div class="mono blog-meta"><span>{post.date}</span><span class="blog-cat">{post.category}</span></div>
-							<h3 class="blog-title">{post.title}</h3>
-							<p class="blog-excerpt">{post.excerpt}</p>
-							<span class="mono blog-more">Read &rarr;</span>
+				<div class="gallery">
+					{projects.map(({ title, copy, url, image, width, height, alt }) => (
+						<a class="project" href={url}>
+							<img src={'/' + image + '.webp'} {width} {height} {alt} loading="lazy" decoding="async" />
+							{image === 'kenya-one' && (
+								<img src="/kenya-one-sizing.webp" width="960" height="765" loading="lazy" decoding="async" alt="Kenya-One weight sizing plot comparing four methods" />
+							)}
+							<h3>{title} <Icon name="external" /></h3>
+							<p>{copy}</p>
 						</a>
 					))}
 				</div>
-				<a class="mono link-all reveal" href="#">View all posts &rarr;</a>
 			</div>
 		</section>
 
-		<section class="sec sec--yt" id="youtube">
-			<div class="art art--radial reveal-art" style="--art-op: .14" aria-hidden="true">
-				<svg class="mt" viewBox="0 0 224 224" stroke-width="1.5">
-					<g transform="translate(112,112)">
-						<circle cx="0" cy="0" r="100" stroke-width="0.9" stroke-dasharray="3 7"></circle>
-						<circle cx="0" cy="0" r="82"></circle>
-						{cylinders.map((_, index) => (
-							<g transform={`rotate(${index * 40})`}>
-								<rect x="-12" y="-90" width="24" height="46" rx="6"></rect>
-								<line x1="-12" y1="-82" x2="12" y2="-82" stroke-width="0.8"></line>
-								<line x1="-12" y1="-74" x2="12" y2="-74" stroke-width="0.8"></line>
-								<line x1="-12" y1="-66" x2="12" y2="-66" stroke-width="0.8"></line>
-								<line x1="-12" y1="-58" x2="12" y2="-58" stroke-width="0.8"></line>
-								<line x1="-12" y1="-50" x2="12" y2="-50" stroke-width="0.8"></line>
-							</g>
-						))}
-						<circle cx="0" cy="0" r="42"></circle>
-						<circle cx="0" cy="0" r="32"></circle>
-						{bolts.map((_, index) => (
-							<circle transform={`rotate(${index * 30})`} cx="0" cy="-37" r="1.8" stroke-width="0.8"></circle>
-						))}
-						<g class="spin-prop">
-							{[0, 120, 240].map((angle) => (
-								<path transform={`rotate(${angle})`} d="M0 0 C 11 -34, 12 -78, 3 -104 C 0 -108, -3 -108, -7 -104 C -12 -78, -10 -34, 0 0 Z" stroke-width="1.2"></path>
-							))}
-							<circle cx="0" cy="0" r="13"></circle>
-							<circle cx="0" cy="0" r="5"></circle>
-						</g>
-					</g>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">06 / TRANSMISSIONS</span>
-					<h2 class="sec-title">YouTube</h2>
-					<a class="mono sec-handle" href={channel} target="_blank" rel="noreferrer">@KenyanEngineer &nearr;</a>
+		<section id="youtube">
+			<Radial />
+			<div class="wrap">
+				<div class="section-heading">
+					<span class="notation">06 / Transmissions</span><h2>YouTube</h2>
+					<a class="outbound" href={channel}>@KenyanEngineer <Icon name="external" /></a>
 				</div>
-				<div class="yt-grid">
-					<a class="yt-feature reveal" href={channel} target="_blank" rel="noreferrer">
-						<div class="thumb">
-							<div class="thumb-stripes"></div>
-							<div class="play"><span></span></div>
-							<div class="mono thumb-cap">FEATURED PLAYLIST</div>
-						</div>
-						<div class="yt-feature-meta">
-							<div class="mono blog-cat">PLAYLIST</div>
-							<h3 class="card-title">Building full-stack apps with Django &amp; React Native</h3>
-							<p class="card-desc">A long-running build series - from project setup to shipping a real mobile product.</p>
-						</div>
+				<div class="teaching">
+					<a class="featured" href="https://www.youtube.com/watch?v=gmKChPckvGw">
+						<img src="/kenyan-engineer.webp" width="480" height="360" loading="lazy" alt="" />
+						<h3><Icon name="play" size={22} /> FlatList or ScrollView in React Native?</h3>
 					</a>
-					<div class="yt-side">
-						{videos.map((video) => (
-							<a class="yt-row reveal" href={video.url} target="_blank" rel="noreferrer">
-								<div class="thumb">
-									<div class="thumb-stripes"></div>
-									<div class="play"><span></span></div>
-									<div class="mono thumb-cap">VIDEO</div>
-								</div>
-								<div class="yt-row-meta">
-									<h4 class="yt-row-title">{video.title}</h4>
-									<div class="mono yt-row-kind">{video.kind}</div>
-								</div>
+					<div>
+						{lessons.map(([title, url]) => (
+							<a class="lesson" href={url}>
+								<span>Playlist</span>
+								<h3>{title} <Icon name="external" /></h3>
 							</a>
 						))}
-						<a class="mono link-all reveal" href={channel} target="_blank" rel="noreferrer">View all videos &nearr;</a>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="sec sec--cv" id="cv">
-			<div class="art art--contour reveal-art" style="--art-op: .12" aria-hidden="true">
-				<svg class="mt" viewBox="-260 -140 520 280" stroke-width="1.2">
-					<ellipse cx="0" cy="0" rx="250" ry="128"></ellipse>
-					<ellipse cx="0" cy="0" rx="190" ry="96"></ellipse>
-					<ellipse cx="0" cy="0" rx="130" ry="64"></ellipse>
-					<ellipse cx="0" cy="0" rx="72" ry="34"></ellipse>
-					<ellipse cx="0" cy="0" rx="22" ry="11"></ellipse>
-				</svg>
-			</div>
-			<div class="sec-inner">
-				<div class="sec-head reveal">
-					<span class="mono sec-num">07 / SPECIFICATION</span>
-					<h2 class="sec-title">CV &amp; Portfolio</h2>
-				</div>
-				<div class="cv-grid">
-					<div class="cv-main reveal">
-						<p class="cv-lede">Aeronautical engineer turned full-stack &amp; geospatial developer, building technology that works in real African operating environments. Available for select consulting and collaboration.</p>
-						<div class="cv-block">
-							<div class="mono spec-k">CAPABILITIES</div>
-							<ul class="cv-caps">
-								{capabilities.map((capability) => <li>{capability}</li>)}
-							</ul>
+		<section id="media">
+			<div class="wrap">
+				<div class="section-heading"><span class="notation">07 / Press &amp; talks</span><h2>Media</h2></div>
+				{media.map(({ source, year, title, detail, url }) => (
+					<a class="lesson coverage" href={url}>
+						<span>{source} / {year}</span>
+						<div>
+							<h3>{title} <Icon name="external" /></h3>
+							<p>{detail}</p>
 						</div>
-						<div class="cv-block">
-							<div class="mono spec-k">SPEAKING &amp; COMMUNITY</div>
-							<div class="spec-v">DjangoCon Africa / Ubucon Africa / Ubucon Kenya</div>
-						</div>
-						<a class="btn btn--fill" href="#">Download CV (PDF)</a>
-					</div>
-					<aside class="cv-side reveal">
-						<div class="mono spec-k">SELECTED HIGHLIGHTS</div>
-						<ul class="cv-high">
-							<li><span class="mono">WRK-01</span> KTDA Bursary System</li>
-							<li><span class="mono">WRK-02</span> Anga-UTM</li>
-							<li><span class="mono">WRK-03</span> Precision Drone Data</li>
-							<li><span class="mono">PRJ</span> Kenya-One / Aircraft conceptual design</li>
-						</ul>
-					</aside>
-				</div>
+					</a>
+				))}
 			</div>
 		</section>
 	</main>
 
-	<footer class="footer">
-		<div class="sec-inner footer-inner">
-			<nav class="footer-links" aria-label="External links">
-				{footerLinks.map((link) => <a class="mono" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}
+	<footer>
+		<div class="wrap">
+			<a class="contact" href="https://linkedin.com/in/geoffreynyaga">Contact me on LinkedIn <Icon name="external" /></a>
+			<nav aria-label="External links">
+				{footerLinks.map(([label, url]) => <a href={url}>{label}</a>)}
 			</nav>
-			<div class="mono footer-sig">GEOFFREY NYAGA / NAIROBI, KE / &copy; 2026</div>
+			<span>© {new Date().getFullYear()} Geoffrey Nyaga</span>
 		</div>
 	</footer>
-
 	<script>
-		const revealObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('in');
-						revealObserver.unobserve(entry.target);
-					}
-				});
-			},
-			{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-		);
-
-		document.querySelectorAll('.reveal, .reveal-art').forEach((element) => {
-			revealObserver.observe(element);
+		const header = document.querySelector('header')!;
+		const menu = document.querySelector<HTMLButtonElement>('#toggle')!;
+		const close = () => menu.setAttribute('aria-expanded', 'false');
+		menu.addEventListener('click', () => {
+			menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
 		});
-
-		const activeObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (!entry.isIntersecting) return;
-
-					document.querySelectorAll('[data-nav]').forEach((link) => {
-						link.classList.toggle('active', link.getAttribute('data-nav') === entry.target.id);
-					});
-				});
-			},
-			{ rootMargin: '-45% 0px -50% 0px' },
-		);
-
-		['about', 'work', 'projects', 'blog', 'youtube', 'cv'].forEach((id) => {
-			const section = document.getElementById(id);
-			if (section) activeObserver.observe(section);
+		document.addEventListener('click', (event) => {
+			if (!menu.contains(event.target as Node)) close();
+		});
+		document.addEventListener('focusin', (event) => {
+			if (!header.contains(event.target as Node)) close();
+		});
+		header.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+				close();
+				menu.focus();
+			}
 		});
 	</script>
 </Layout>

@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+const stages = [
+	['Design', 'I design the airframe around the payload.'],
+	['Manufacture', 'I build and assemble the aircraft.'],
+	['Flight operations', 'I fly drones for mapping and crop spraying.'],
+];
+const motors = [[-58, -45], [58, -45], [-58, 45], [58, 45]];
+---
+
+<section id="drones">
+	<div class="wrap">
+		<div class="section-heading">
+			<span class="notation">04 / Field work</span>
+			<h2>Drones</h2>
+			<a class="outbound" href="https://www.precisiondrones.africa/about/">Precision Drones <Icon name="external" /></a>
+		</div>
+
+		<!-- Reuse one quadcopter airframe for the plan, exploded and field views. -->
+		<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+			<defs>
+				<g id="frame">
+					<path fill="var(--paper)" d="M-60-42l5-6L0-6l55-42 5 6L6 0l54 42-5 6L0 6l-55 42-5-6L-6 0Z"/>
+					<path fill="var(--paper)" d="M-20-21-12-31H12L20-21V16L10 29H-10L-20 16Z"/>
+					<rect x="-14" y="-22" width="28" height="42" rx="6"/>
+					<path d="M-8-17H8M-8-12H8M-8-7H8M-10 4H10V16H-10Z"/>
+					{motors.map(([x,y]) => <circle cx={x} cy={y} r="9" fill="var(--paper)"/>)}
+				</g>
+				<g id="rotors">
+					{motors.map(([x,y]) => (
+						<g transform={'translate('+x+' '+y+') rotate('+(x*y>0?35:-35)+')'}>
+							<circle r="36" stroke-dasharray="4 4" stroke-width=".85"/>
+							<path d="M-3 0Q-13-5-34-2L-34 1Q-22 7-3 1M3 0Q13 5 34 2L34-1Q22-7 3-1" fill="var(--paper)"/>
+							<circle r="4" fill="var(--paper)" />
+						</g>
+					))}
+				</g>
+				<g id="skids">
+					<path d="M-22 0l-8 32m55-31 6 31M-11-9l-3 29M12-9l3 29M-34 36l24-18M27 36l19-15"/>
+					<rect x="-10" y="3" width="20" height="15" rx="4" fill="var(--paper)"/>
+					<circle cx="2" cy="11" r="5"/>
+				</g>
+			</defs>
+		</svg>
+		<ol>
+			{stages.map(([title, detail], i) => (
+				<li>
+					<svg viewBox="-145 -104 290 208" aria-hidden="true">
+						{i === 0 && <>
+							<path class="guide" d="M-120 0H120M0-96V96M-108-45H108M-108 45H108M-58-94V94M58-94V94"/>
+							<use href="#frame"/><use href="#rotors"/>
+						</>}
+						{i === 1 && <>
+							<g transform="translate(0 3) scale(1.08 .54) rotate(18)">
+								{motors.map(([x,y]) => <path class="guide" d={'M'+x+' '+y+'l-28-86'}/>)}
+								<use href="#frame"/>
+								<use href="#rotors" transform="translate(-28 -86)"/>
+							</g>
+							<path class="guide" d="M-22 15V49M25 15V49"/>
+							<use href="#skids" y="47"/>
+						</>}
+						{i === 2 && <>
+							<g transform="translate(0 54) scale(1 .33) rotate(30)">
+								<rect x="-87" y="-72" width="174" height="144"/>
+								{Array.from({length:16},(_,i) => <path stroke-width=".7" d={'M'+(-75+i*10)+' -72v144'}/>)}
+								<path stroke="var(--rust)" stroke-width="3" d="M-66-56V56H-33V-56H0V56H33V-56H66V56"/>
+							</g>
+							<path class="guide" d="M-8-21-76 55M8-21 75 55"/>
+							<g transform="translate(0 -43) scale(.86)">
+								<use href="#skids"/>
+								<g transform="scale(1 .54) rotate(18)"><use href="#frame"/><use href="#rotors"/></g>
+							</g>
+						</>}
+					</svg>
+					<h3>{title}</h3><p>{detail}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	ol {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		padding: 0;
+		list-style: none;
+		margin: 0;
+		gap: 4%;
+	}
+	li { position: relative; }
+	li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		height: 1px;
+		top: min(10vw, 110px);
+		right: -26%;
+		width: 38%;
+		background: repeating-linear-gradient(to right, var(--rust) 0 5px, transparent 5px 10px);
+	}
+	li svg {
+		display: block;
+		width: 100%;
+		max-height: 220px;
+		color: var(--blue);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+	}
+	.guide { stroke: var(--rust); stroke-dasharray: 8 4 2 4; stroke-width: .8; }
+	h3 { margin: 1.25rem 0 .6rem; }
+	@media(max-width: 740px) {
+		ol { grid-template-columns: 1fr; gap: 2rem; }
+		li { display: grid; grid-template-columns: 38% 1fr; column-gap: .9rem; align-items: end; }
+		li svg { grid-row: span 2; align-self: center; stroke-width: 2.1; }
+		li:not(:last-child)::after { display: none; }
+		h3 { margin-top: 0; }
+		li p { align-self: start; font-size: 16px; }
+	}
+</style>
