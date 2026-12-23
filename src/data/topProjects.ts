@@ -11,10 +11,18 @@ export interface TopProject {
 	highlights: string[];
 	externalUrl: string;
 	externalLabel: string;
+	secondaryUrl?: string;
+	secondaryLabel?: string;
 	codeRepository?: string;
 	programmingLanguage?: string;
 	schemaType: 'WebApplication' | 'SoftwareSourceCode';
 	applicationCategory: string;
+	operatingSystem?: string;
+	offers?: {
+		'@type': 'Offer';
+		price: string;
+		priceCurrency: string;
+	};
 	keywords: string[];
 	image?: {
 		src: string;
@@ -48,7 +56,13 @@ export const topProjects: TopProject[] = [
 		externalUrl: 'https://kurazetu.com/',
 		externalLabel: 'Visit KuraZetu',
 		schemaType: 'WebApplication',
-		applicationCategory: 'CivicApplication',
+		applicationCategory: 'UtilitiesApplication',
+		operatingSystem: 'Web',
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'USD',
+		},
 		keywords: ['KuraZetu', 'Kura Zetu', 'Kenya election tally', 'polling station search', 'civic tech Kenya'],
 		image: {
 			src: '/kura-zetu.webp',
@@ -62,40 +76,85 @@ export const topProjects: TopProject[] = [
 		name: 'Ostrich',
 		drawingNo: 'GN-P02',
 		category: 'Aerospace Software',
-		tagline: 'Open-source aircraft conceptual design, aerodynamics, and performance software.',
-		metaTitle: 'Ostrich — Open-Source Aircraft Design Software | Geoffrey Nyaga',
+		tagline: 'Open-source conceptual aircraft and drone design, aerodynamics, and performance software.',
+		metaTitle: 'Ostrich — Conceptual Aircraft & Drone Design | Geoffrey Nyaga',
 		metaDescription:
-			'Ostrich is open-source aircraft design software by Geoffrey Nyaga for conceptual sizing, aerodynamics, lifting-line theory, and aircraft performance analysis.',
+			'Ostrich is open-source aircraft and drone design software by Geoffrey Nyaga for conceptual sizing, aerodynamics, lifting-line theory, and performance analysis.',
 		summary:
-			'Open-source software for conceptual aircraft design, aerodynamics, lifting-line theory, and performance analysis—built in TypeScript.',
+			'Open-source aircraft and drone conceptual design software (formerly Kenya-One) for take-off weight estimation, wing sizing, aerodynamics, lifting-line theory, and performance analysis.',
 		details: [
-			'Ostrich brings classical aircraft design and aerodynamic analysis methods into a modern, open-source TypeScript codebase.',
-			'Built from hands-on aircraft and UAV design work, it focuses on conceptual sizing, lifting-line theory, wing aerodynamics, and flight performance modeling.',
+			'Ostrich (formerly Kenya-One) began in the Aerospace Department at the Technical University of Kenya to estimate take-off weight, wing area, and conceptual aircraft sizing.',
+			'Available on the web and as open-source TypeScript, it brings aerodynamics, lifting-line theory, and performance analysis into modern engineering tooling—covering both general aviation aircraft and drone design.',
 		],
 		highlights: [
-			'Conceptual aircraft design and sizing workflows',
-			'Aerodynamics and lifting-line theory calculations',
-			'Open-source engineering software written in TypeScript',
+			'Conceptual aircraft and drone sizing, take-off weight & wing area estimation',
+			'Aerodynamics and lifting-line theory performance analysis',
+			'Live web tool and open-source TypeScript codebase',
 		],
-		externalUrl: 'https://github.com/geoffreynyaga/ostrich',
-		externalLabel: 'View Ostrich on GitHub',
+		externalUrl: 'https://ostrich.geoffreynyaga.com/',
+		externalLabel: 'Launch Ostrich',
+		secondaryUrl: 'https://github.com/geoffreynyaga/ostrich',
+		secondaryLabel: 'GitHub repository',
 		codeRepository: 'https://github.com/geoffreynyaga/ostrich',
 		programmingLanguage: 'TypeScript',
 		schemaType: 'SoftwareSourceCode',
 		applicationCategory: 'EngineeringApplication',
 		keywords: [
 			'Ostrich',
+			'Kenya-One',
 			'open-source aircraft design software',
+			'conceptual drone design',
+			'take-off weight estimation',
 			'aerodynamics',
 			'lifting-line theory',
-			'aircraft performance',
+			'Geoffrey Nyaga',
+		],
+	},
+	{
+		slug: 'adam',
+		name: 'ADAM',
+		drawingNo: 'GN-P03',
+		category: 'AI Productivity',
+		tagline: 'Outthink the Overwhelm. A free AI productivity companion built for ADHD, not around it.',
+		metaTitle: 'ADAM — Outthink the Overwhelm | Geoffrey Nyaga',
+		metaDescription:
+			'ADAM by Geoffrey Nyaga is a free AI productivity companion built for ADHD—externalizing executive function across tasks, focus sessions, and daily briefings.',
+		summary:
+			'A free AI productivity companion built for ADHD, designed to externalize executive function so you can focus on doing instead of holding everything in your head.',
+		details: [
+			'ADAM ("Outthink the Overwhelm") acts as an external operating system for busy, fast-moving minds juggling multiple roles, projects, and life responsibilities.',
+			'Rather than adding another noisy to-do list, it brings daily briefings, priority clarity, focus sessions, and calm multi-context planning into one place—free with no tricks.',
+		],
+		highlights: [
+			'Built specifically for ADHD and executive function support',
+			'Daily briefings, focus sessions, and multi-context task clarity',
+			'Free web application with documentation at adam.geoffreynyaga.com',
+		],
+		externalUrl: 'https://adam.geoffreynyaga.com/',
+		externalLabel: 'Open ADAM',
+		secondaryUrl: 'https://adam.geoffreynyaga.com/docs/',
+		secondaryLabel: 'Read docs',
+		schemaType: 'WebApplication',
+		applicationCategory: 'ProductivityApplication',
+		operatingSystem: 'Web',
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'USD',
+		},
+		keywords: [
+			'ADAM',
+			'Outthink the Overwhelm',
+			'ADHD productivity app',
+			'AI productivity companion',
+			'executive function tool',
 			'Geoffrey Nyaga',
 		],
 	},
 	{
 		slug: 'anga-utm',
 		name: 'AngaUTM',
-		drawingNo: 'GN-P03',
+		drawingNo: 'GN-P04',
 		category: 'Unmanned Aviation',
 		tagline: 'Unmanned Traffic Management (UTM) platform for drone flight planning and airspace approval.',
 		metaTitle: 'AngaUTM — Drone Traffic Management (UTM) | Geoffrey Nyaga',

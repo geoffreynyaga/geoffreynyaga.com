@@ -23,7 +23,7 @@ const entries: SitemapEntry[] = [
 			{
 				loc: '/og-image.png',
 				title: 'Geoffrey Nyaga — Aircraft Design & Software Engineering',
-				caption: 'Geoffrey Nyaga portfolio featuring KuraZetu, Ostrich, AngaUTM, and Kenya-One',
+				caption: 'Geoffrey Nyaga portfolio featuring KuraZetu, Ostrich, ADAM, and AngaUTM',
 			},
 			{
 				loc: '/kura-zetu.webp',
@@ -37,13 +37,13 @@ const entries: SitemapEntry[] = [
 			},
 			{
 				loc: '/kenya-one.webp',
-				title: 'Kenya-One Twin-Engine Aircraft',
-				caption: 'Twin-engine general aviation aircraft design from the Kenya-One open-source project',
+				title: 'Ostrich Twin-Engine Aircraft',
+				caption: 'Twin-engine general aviation aircraft design from Ostrich (formerly Kenya-One)',
 			},
 			{
 				loc: '/kenya-one-sizing.webp',
-				title: 'Kenya-One Weight Sizing Plot',
-				caption: 'Take-off weight sizing plot comparing four aircraft design methods',
+				title: 'Ostrich Weight Sizing Plot',
+				caption: 'Take-off weight sizing plot comparing four aircraft conceptual design methods',
 			},
 			{
 				loc: '/multipass-run.webp',
@@ -61,19 +61,33 @@ const entries: SitemapEntry[] = [
 		path: `/projects/${project.slug}/`,
 		priority: '0.9',
 		changefreq: 'monthly',
-		images: [
-			project.image
-				? {
-						loc: project.image.src,
-						title: `${project.name} — ${project.category}`,
-						caption: project.image.alt,
-					}
-				: {
-						loc: '/og-image.png',
-						title: `${project.name} — ${project.category}`,
-						caption: project.tagline,
-					},
-		],
+		images:
+			project.slug === 'ostrich'
+				? [
+						{
+							loc: '/kenya-one.webp',
+							title: 'Ostrich — Open-Source Aircraft Design Software',
+							caption: 'Twin-engine aircraft conceptual design in Ostrich (formerly Kenya-One)',
+						},
+						{
+							loc: '/kenya-one-sizing.webp',
+							title: 'Ostrich Weight Sizing Plot',
+							caption: 'Aircraft take-off weight sizing comparison across four conceptual design methods',
+						},
+					]
+				: [
+						project.image
+							? {
+									loc: project.image.src,
+									title: `${project.name} — ${project.category}`,
+									caption: project.image.alt,
+								}
+							: {
+									loc: '/og-image.png',
+									title: `${project.name} — ${project.category}`,
+									caption: project.tagline,
+								},
+					],
 	})),
 ];
 
