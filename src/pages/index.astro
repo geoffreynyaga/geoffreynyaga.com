@@ -4,11 +4,14 @@ import Aircraft from '../components/Aircraft.astro';
 import DroneSequence from '../components/DroneSequence.astro';
 import Icon from '../components/Icon.astro';
 import Radial from '../components/Radial.astro';
+import { topProjects } from '../data/topProjects';
 
 const github = 'https://github.com/geoffreynyaga';
 const channel = 'https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg';
 const kenyaOne = github + '/Kenya-One-Project';
 const kuraZetu = 'https://kurazetu.com/';
+const ostrich = github + '/ostrich';
+const angaUtm = github + '/ANGA-UTM';
 const nav = ['About', 'Work', 'Drones', 'Projects', 'YouTube', 'Media'];
 
 // Images from the projects’ public READMEs.
@@ -20,16 +23,16 @@ const projects = [
 		url: github + '/multipass-run',
 	},
 	{
-		title: 'Kura Zetu', image: 'kura-zetu', width: 1100, height: 669,
-		alt: 'Kura Zetu’s home page with a polling station search',
+		title: 'KuraZetu', image: 'kura-zetu', width: 1100, height: 669,
+		alt: 'KuraZetu’s home page with a polling station search',
 		copy: 'Find your polling station and check its results.',
-		url: kuraZetu,
+		url: '/projects/kurazetu/',
 	},
 	{
-		title: 'Anga-UTM', image: 'anga-utm', width: 762, height: 442,
+		title: 'AngaUTM', image: 'anga-utm', width: 762, height: 442,
 		alt: 'Drone flight plan and airspace boundaries on a map of Nairobi',
 		copy: 'I built a tool for drone pilots to plot flights and request approval.',
-		url: github + '/ANGA-UTM',
+		url: '/projects/anga-utm/',
 	},
 	{
 		title: 'Kenya-One', image: 'kenya-one', width: 960, height: 495,
@@ -66,15 +69,123 @@ const media = [
 ];
 
 const footerLinks = [
-	['Website', 'https://geoffreynyaga.com'],
-	['GitHub', github],
-	['YouTube', channel],
-	['Twitter', 'https://twitter.com/geoffreynyaga'],
-	['Instagram', 'https://www.instagram.com/nyagageoffrey/'],
+	{ label: 'Website', url: 'https://geoffreynyaga.com', me: false },
+	{ label: 'GitHub', url: github, me: true },
+	{ label: 'YouTube', url: channel, me: true },
+	{ label: 'Twitter', url: 'https://twitter.com/geoffreynyaga', me: true },
+	{ label: 'Instagram', url: 'https://www.instagram.com/nyagageoffrey/', me: true },
 ];
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': 'https://geoffreynyaga.com/#website',
+			url: 'https://geoffreynyaga.com/',
+			name: 'Geoffrey Nyaga',
+			description:
+				'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One.',
+			inLanguage: 'en',
+			publisher: { '@id': 'https://geoffreynyaga.com/#person' },
+		},
+		{
+			'@type': 'ProfilePage',
+			'@id': 'https://geoffreynyaga.com/#webpage',
+			url: 'https://geoffreynyaga.com/',
+			name: 'Geoffrey Nyaga | Aircraft Design & Software Engineering',
+			isPartOf: { '@id': 'https://geoffreynyaga.com/#website' },
+			mainEntity: { '@id': 'https://geoffreynyaga.com/#person' },
+			about: { '@id': 'https://geoffreynyaga.com/#person' },
+			primaryImageOfPage: {
+				'@type': 'ImageObject',
+				url: 'https://geoffreynyaga.com/og-image.png',
+				width: 1200,
+				height: 630,
+			},
+			hasPart: topProjects.map((project) => ({
+				'@type': 'WebPage',
+				name: project.name,
+				url: `https://geoffreynyaga.com/projects/${project.slug}/`,
+				description: project.tagline,
+			})),
+		},
+		{
+			'@type': 'Person',
+			'@id': 'https://geoffreynyaga.com/#person',
+			name: 'Geoffrey Nyaga',
+			alternateName: 'Kenyan Engineer',
+			url: 'https://geoffreynyaga.com/',
+			image: 'https://geoffreynyaga.com/og-image.png',
+			jobTitle: 'Aircraft Designer, Software Engineer & Technical Author',
+			description:
+				'Aircraft designer, software engineer, and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One.',
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Nairobi',
+				addressCountry: 'KE',
+			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Technical University of Kenya',
+			},
+			affiliation: [
+				{
+					'@type': 'Organization',
+					name: 'Canonical',
+					url: 'https://canonical.com/',
+				},
+				{
+					'@type': 'Organization',
+					name: 'Precision Drones',
+					url: 'https://www.precisiondrones.africa/',
+				},
+			],
+			knowsAbout: [
+				'Aircraft Design',
+				'Aerodynamics',
+				'Unmanned Aerial Vehicles',
+				'Unmanned Traffic Management (UTM)',
+				'Software Engineering',
+				'Technical Documentation',
+				'Python',
+				'Django',
+				'TypeScript',
+				'Ubuntu Multipass',
+			],
+			sameAs: [
+				github,
+				'https://linkedin.com/in/geoffreynyaga',
+				channel,
+				'https://twitter.com/geoffreynyaga',
+				'https://www.instagram.com/nyagageoffrey/',
+			],
+		},
+		{
+			'@type': 'ItemList',
+			'@id': 'https://geoffreynyaga.com/#featured-projects',
+			name: 'Featured Projects by Geoffrey Nyaga',
+			itemListElement: topProjects.map((project, index) => ({
+				'@type': 'ListItem',
+				position: index + 1,
+				item: {
+					'@type': project.schemaType,
+					name: project.name,
+					url: `https://geoffreynyaga.com/projects/${project.slug}/`,
+					sameAs: project.externalUrl,
+					description: project.tagline,
+					applicationCategory: project.applicationCategory,
+					author: { '@id': 'https://geoffreynyaga.com/#person' },
+					...(project.codeRepository ? { codeRepository: project.codeRepository } : {}),
+					...(project.programmingLanguage ? { programmingLanguage: project.programmingLanguage } : {}),
+				},
+			})),
+		},
+	],
+};
 ---
 
-<Layout>
+<Layout ogType="profile" {structuredData}>
 	<header>
 		<div class="wrap bar">
 			<a class="brand" href="#top" aria-label="Geoffrey Nyaga home">
@@ -106,22 +217,39 @@ const footerLinks = [
 			</div>
 		</section>
 
-		<section id="about">
+		<section id="about" aria-labelledby="about-heading">
 			<div class="wrap">
-				<div class="section-heading"><span class="notation">02 / Profile</span><h2>About</h2></div>
+				<div class="section-heading"><span class="notation">02 / Profile</span><h2 id="about-heading">About</h2></div>
 				<div class="about">
-					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href={kenyaOne}>Kenya-One</a>, an open-source project that began in the Aerospace Department at the Technical University of Kenya.</p>
-					<p>I also work on <a href={kuraZetu}>Kura Zetu</a>, where Kenyans can check election results from their polling stations. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
+					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href="/projects/ostrich/">Ostrich</a> and <a href={kenyaOne}>Kenya-One</a>, open-source aircraft design projects rooted in my studies at the Aerospace Department of the Technical University of Kenya.</p>
+					<p>I also build <a href="/projects/kurazetu/">KuraZetu</a>, where Kenyans can check election results from their polling stations, and <a href="/projects/anga-utm/">AngaUTM</a> for drone airspace management. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
 				</div>
 			</div>
 		</section>
 
-		<section id="work">
+		<section id="work" aria-labelledby="work-heading">
 			<div class="wrap">
-				<div class="section-heading"><span class="notation">03 / Build log</span><h2>Selected work</h2></div>
+				<div class="section-heading"><span class="notation">03 / Build log</span><h2 id="work-heading">Selected work</h2></div>
 				<article>
-					<h3><a href={kuraZetu}>Kura Zetu <Icon name="external" /></a></h3>
-					<p>Share results from your polling station and compare submissions. The open-source project tracks a citizen-led tally, independent of the official count.</p>
+					<h3><a href="/projects/kurazetu/">KuraZetu</a></h3>
+					<div>
+						<p>Share results from your polling station and compare submissions. The open-source project tracks a citizen-led tally, independent of the official count.</p>
+						<p><a href="/projects/kurazetu/">Project overview</a> · <a href={kuraZetu}>kurazetu.com</a></p>
+					</div>
+				</article>
+				<article>
+					<h3><a href="/projects/ostrich/">Ostrich</a></h3>
+					<div>
+						<p>Open-source aircraft design software for conceptual sizing, aerodynamics, lifting-line theory, and performance analysis—written in TypeScript.</p>
+						<p><a href="/projects/ostrich/">Project overview</a> · <a href={ostrich}>GitHub repository</a></p>
+					</div>
+				</article>
+				<article>
+					<h3><a href="/projects/anga-utm/">AngaUTM</a></h3>
+					<div>
+						<p>Unmanned Traffic Management (UTM) tool for drone pilots to plot flight paths, check airspace boundaries, and request operational approval.</p>
+						<p><a href="/projects/anga-utm/">Project overview</a> · <a href={angaUtm}>GitHub repository</a></p>
+					</div>
 				</article>
 				<article>
 					<h3><a href="https://documentation.ubuntu.com/multipass/latest/tutorial/getting-started/">Multipass <Icon name="external" /></a></h3>
@@ -139,10 +267,10 @@ const footerLinks = [
 
 		<DroneSequence />
 
-		<section id="projects">
+		<section id="projects" aria-labelledby="projects-heading">
 			<div class="wrap">
 				<div class="section-heading">
-					<span class="notation">05 / Drawings</span><h2>Projects</h2>
+					<span class="notation">05 / Drawings</span><h2 id="projects-heading">Projects</h2>
 					<a class="outbound" href={github}>More on GitHub <Icon name="external" /></a>
 				</div>
 				<div class="gallery">
@@ -152,7 +280,7 @@ const footerLinks = [
 							{image === 'kenya-one' && (
 								<img src="/kenya-one-sizing.webp" width="960" height="765" loading="lazy" decoding="async" alt="Kenya-One weight sizing plot comparing four methods" />
 							)}
-							<h3>{title} <Icon name="external" /></h3>
+							<h3>{title} {url.startsWith('http') && <Icon name="external" />}</h3>
 							<p>{copy}</p>
 						</a>
 					))}
@@ -160,16 +288,16 @@ const footerLinks = [
 			</div>
 		</section>
 
-		<section id="youtube">
+		<section id="youtube" aria-labelledby="youtube-heading">
 			<Radial />
 			<div class="wrap">
 				<div class="section-heading">
-					<span class="notation">06 / Transmissions</span><h2>YouTube</h2>
+					<span class="notation">06 / Transmissions</span><h2 id="youtube-heading">YouTube</h2>
 					<a class="outbound" href={channel}>@KenyanEngineer <Icon name="external" /></a>
 				</div>
 				<div class="teaching">
 					<a class="featured" href="https://www.youtube.com/watch?v=gmKChPckvGw">
-						<img src="/kenyan-engineer.webp" width="480" height="360" loading="lazy" alt="" />
+						<img src="/kenyan-engineer.webp" width="480" height="360" loading="lazy" decoding="async" alt="Kenyan Engineer YouTube tutorial thumbnail" />
 						<h3><Icon name="play" size={22} /> FlatList or ScrollView in React Native?</h3>
 					</a>
 					<div>
@@ -184,9 +312,9 @@ const footerLinks = [
 			</div>
 		</section>
 
-		<section id="media">
+		<section id="media" aria-labelledby="media-heading">
 			<div class="wrap">
-				<div class="section-heading"><span class="notation">07 / Press &amp; talks</span><h2>Media</h2></div>
+				<div class="section-heading"><span class="notation">07 / Press &amp; talks</span><h2 id="media-heading">Media</h2></div>
 				{media.map(({ source, year, title, detail, url }) => (
 					<a class="lesson coverage" href={url}>
 						<span>{source} / {year}</span>
@@ -202,9 +330,11 @@ const footerLinks = [
 
 	<footer>
 		<div class="wrap">
-			<a class="contact" href="https://linkedin.com/in/geoffreynyaga">Contact me on LinkedIn <Icon name="external" /></a>
+			<a class="contact" href="https://linkedin.com/in/geoffreynyaga" rel="me">Contact me on LinkedIn <Icon name="external" /></a>
 			<nav aria-label="External links">
-				{footerLinks.map(([label, url]) => <a href={url}>{label}</a>)}
+				{footerLinks.map(({ label, url, me }) => (
+					<a href={url} rel={me ? 'me' : undefined}>{label}</a>
+				))}
 			</nav>
 			<span>© {new Date().getFullYear()} Geoffrey Nyaga</span>
 		</div>

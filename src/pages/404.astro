@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout
+	title="Page Not Found | Geoffrey Nyaga"
+	description="The page you requested could not be found on geoffreynyaga.com."
+	noindex={true}
+>
+	<header>
+		<div class="wrap bar">
+			<a class="brand" href="/" aria-label="Geoffrey Nyaga home">
+				GN <span>Engineering &amp; Software</span>
+			</a>
+			<nav aria-label="Primary">
+				<a href="/">Home</a>
+				<a href="/projects/kurazetu/">KuraZetu</a>
+				<a href="/projects/ostrich/">Ostrich</a>
+				<a href="/projects/anga-utm/">AngaUTM</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section id="top" aria-labelledby="not-found-title">
+			<div class="wrap">
+				<div class="notation">Error 404 / Drawing not found</div>
+				<h1 id="not-found-title">Page not found</h1>
+				<p>The page you requested doesn’t exist or may have moved.</p>
+				<div class="actions">
+					<a class="primary" href="/">Return home</a>
+					<a href="/#projects">Browse projects <Icon name="arrow" /></a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

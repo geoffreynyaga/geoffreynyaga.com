@@ -3,23 +3,100 @@ import '../styles/global.css';
 import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalPath?: string;
+	ogImage?: string;
+	ogImageAlt?: string;
+	ogType?: 'website' | 'profile' | 'article';
+	noindex?: boolean;
+	structuredData?: Record<string, unknown>;
+}
+
+const SITE_NAME = 'Geoffrey Nyaga';
+const DEFAULT_TITLE = 'Geoffrey Nyaga | Aircraft Design & Software Engineering';
+const DEFAULT_DESCRIPTION =
+	'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One.';
+const DEFAULT_OG_IMAGE = '/og-image.png';
+const DEFAULT_OG_IMAGE_ALT =
+	'Geoffrey Nyaga — Aircraft designer, software engineer and technical author. Projects: KuraZetu, Ostrich, AngaUTM, and Kenya-One.';
+
+const {
+	title = DEFAULT_TITLE,
+	description = DEFAULT_DESCRIPTION,
+	canonicalPath = Astro.url.pathname,
+	ogImage = DEFAULT_OG_IMAGE,
+	ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+	ogType = 'website',
+	noindex = false,
+	structuredData,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL('https://geoffreynyaga.com');
+const canonicalURL = new URL(canonicalPath, siteOrigin).toString();
+const ogImageURL = new URL(ogImage, siteOrigin).toString();
+const isDefaultOg = ogImage === DEFAULT_OG_IMAGE;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Geoffrey Nyaga" />
+		<meta name="theme-color" content="#eef1f4" />
+		<meta
+			name="robots"
+			content={noindex
+				? 'noindex, follow'
+				: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+		/>
+		{!noindex && <link rel="canonical" href={canonicalURL} />}
+
+		<!-- Favicons -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageURL} />
+		{isDefaultOg && (
+			<>
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+			</>
+		)}
+		<meta property="og:image:alt" content={ogImageAlt} />
+
+		<!-- Twitter / X Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@geoffreynyaga" />
+		<meta name="twitter:creator" content="@geoffreynyaga" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
+
+		<!-- Font Preloads -->
 		<link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={plexMono400} as="font" type="font/woff2" crossorigin />
+
 		<meta name="generator" content={Astro.generator} />
-		<meta
-			name="description"
-			content="Geoffrey Nyaga, aircraft designer, software engineer and technical author in Nairobi, Kenya. Explore Kura Zetu, Multipass, Kenya-One and my work at Precision Drones."
-		/>
-		<title>Geoffrey Nyaga | Aircraft Design &amp; Software Engineering</title>
+		{structuredData && (
+			<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+		)}
 	</head>
 	<body>
 		<slot />

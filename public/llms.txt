@@ -1,0 +1,31 @@
+# Geoffrey Nyaga
+
+> Aircraft designer, software engineer, and technical author based in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One, with drone operations at Precision Drones and technical documentation work at Canonical (Ubuntu Multipass).
+
+## Featured Projects
+
+- [KuraZetu](https://geoffreynyaga.com/projects/kurazetu/): Citizen-led election results tally and polling station finder for Kenya ([live site](https://kurazetu.com/)).
+- [Ostrich](https://geoffreynyaga.com/projects/ostrich/): Open-source TypeScript aircraft design software for conceptual sizing, aerodynamics, lifting-line theory, and performance analysis ([GitHub](https://github.com/geoffreynyaga/ostrich)).
+- [AngaUTM](https://geoffreynyaga.com/projects/anga-utm/): Open-source Unmanned Traffic Management (UTM) and LAANC-inspired system for drone flight planning and airspace approvals, built with Python, Django, and GeoDjango ([GitHub](https://github.com/geoffreynyaga/ANGA-UTM)).
+
+## Other Work
+
+- [Kenya-One](https://github.com/geoffreynyaga/Kenya-One-Project): Open-source aircraft conceptual design and take-off weight estimation project originating at the Technical University of Kenya.
+- [Multipass Run](https://github.com/geoffreynyaga/multipass-run): VS Code extension to create and manage Ubuntu virtual machines via Canonical Multipass.
+- [Ubuntu Multipass Documentation](https://documentation.ubuntu.com/multipass/latest/tutorial/getting-started/): Technical documentation and CLI reference contributions at Canonical, plus theme fixes for [Ulwazi](https://github.com/canonical/ulwazi/pull/252).
+- [Precision Drones](https://www.precisiondrones.africa/about/): Drone airframe design, manufacturing, agricultural crop spraying, and aerial mapping operations in Kenya.
+
+## Teaching & Media
+
+- [Kenyan Engineer YouTube Channel](https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg): Tutorials covering M-Pesa Daraja API integration, Django REST API testing with pytest, and React Native.
+- [DjangoCon Africa 2025](https://2025.djangocon.africa/schedule/session/open-the-door-to-open-source-welcome-to-the-open-documentation-academy/): "Getting into open source through documentation" with Sharon Koech.
+- [ChinAfrica (2021)](https://www.chinafrica.cn/Homepage/202112/t20211217_800270294.html): Feature on agricultural drone operations in Githunguri.
+- [Logistics Update Africa (2017)](https://www.logupdateafrica.com/new-face-of-innovation-air-cargo): Coverage of the drone traffic management concept presented at the IATA Air Cargo Innovation Awards in Abu Dhabi.
+
+## Optional
+
+- [Sitemap](https://geoffreynyaga.com/sitemap.xml): XML sitemap including featured project pages and image metadata.
+- [GitHub](https://github.com/geoffreynyaga): Open-source repositories.
+- [LinkedIn](https://linkedin.com/in/geoffreynyaga): Professional profile and contact.
+- [Twitter / X](https://twitter.com/geoffreynyaga): Updates and commentary.
+- [Instagram](https://www.instagram.com/nyagageoffrey/): Visual updates.
