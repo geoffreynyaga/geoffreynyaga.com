@@ -67,14 +67,14 @@ export const topProjects: TopProject[] = [
 		metaDescription:
 			'Ostrich is open-source aircraft design software by Geoffrey Nyaga for conceptual sizing, aerodynamics, lifting-line theory, and aircraft performance analysis.',
 		summary:
-			'Open-source software for conceptual aircraft design, aerodynamics, lifting-line theory, and performance analysis—built in TypeScript.',
+			'Open-source aircraft conceptual design software (formerly Kenya-One) for take-off weight estimation, wing sizing, aerodynamics, lifting-line theory, and performance analysis.',
 		details: [
-			'Ostrich brings classical aircraft design and aerodynamic analysis methods into a modern, open-source TypeScript codebase.',
-			'Built from hands-on aircraft and UAV design work, it focuses on conceptual sizing, lifting-line theory, wing aerodynamics, and flight performance modeling.',
+			'Ostrich (formerly Kenya-One) began in the Aerospace Department at the Technical University of Kenya to estimate take-off weight, wing area, and conceptual aircraft sizing.',
+			'Built in open-source TypeScript, it brings aerodynamics, lifting-line theory, and performance analysis into modern engineering tooling—exploring both general aviation aircraft and drone design assumptions.',
 		],
 		highlights: [
-			'Conceptual aircraft design and sizing workflows',
-			'Aerodynamics and lifting-line theory calculations',
+			'Conceptual aircraft design, take-off weight & wing area sizing',
+			'Aerodynamics and lifting-line theory performance analysis',
 			'Open-source engineering software written in TypeScript',
 		],
 		externalUrl: 'https://github.com/geoffreynyaga/ostrich',
@@ -85,7 +85,9 @@ export const topProjects: TopProject[] = [
 		applicationCategory: 'EngineeringApplication',
 		keywords: [
 			'Ostrich',
+			'Kenya-One',
 			'open-source aircraft design software',
+			'take-off weight estimation',
 			'aerodynamics',
 			'lifting-line theory',
 			'aircraft performance',

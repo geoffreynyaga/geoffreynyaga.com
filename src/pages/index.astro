@@ -8,7 +8,6 @@ import { topProjects } from '../data/topProjects';
 
 const github = 'https://github.com/geoffreynyaga';
 const channel = 'https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg';
-const kenyaOne = github + '/Kenya-One-Project';
 const kuraZetu = 'https://kurazetu.com/';
 const ostrich = github + '/ostrich';
 const angaUtm = github + '/ANGA-UTM';
@@ -35,10 +34,10 @@ const projects = [
 		url: '/projects/anga-utm/',
 	},
 	{
-		title: 'Kenya-One', image: 'kenya-one', width: 960, height: 495,
-		alt: 'The twin-engine aircraft that inspired the drawing above',
-		copy: 'Compare estimates of an aeroplane’s take-off weight.',
-		url: kenyaOne,
+		title: 'Ostrich', image: 'kenya-one', width: 960, height: 495,
+		alt: 'The twin-engine aircraft from Ostrich (formerly Kenya-One) that inspired the drawing above',
+		copy: 'Compare estimates of an aeroplane’s take-off weight and wing sizing.',
+		url: '/projects/ostrich/',
 	},
 ];
 
@@ -85,7 +84,7 @@ const structuredData = {
 			url: 'https://geoffreynyaga.com/',
 			name: 'Geoffrey Nyaga',
 			description:
-				'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One.',
+				'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, and AngaUTM.',
 			inLanguage: 'en',
 			publisher: { '@id': 'https://geoffreynyaga.com/#person' },
 		},
@@ -119,7 +118,7 @@ const structuredData = {
 			image: 'https://geoffreynyaga.com/og-image.png',
 			jobTitle: 'Aircraft Designer, Software Engineer & Technical Author',
 			description:
-				'Aircraft designer, software engineer, and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, AngaUTM, and Kenya-One.',
+				'Aircraft designer, software engineer, and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, and AngaUTM.',
 			address: {
 				'@type': 'PostalAddress',
 				addressLocality: 'Nairobi',
@@ -213,7 +212,7 @@ const structuredData = {
 						<a href="#youtube">Watch Kenyan Engineer <Icon name="play" size={17} /></a>
 					</div>
 				</div>
-				<Aircraft href={kenyaOne} />
+				<Aircraft href="/projects/ostrich/" />
 			</div>
 		</section>
 
@@ -221,7 +220,7 @@ const structuredData = {
 			<div class="wrap">
 				<div class="section-heading"><span class="notation">02 / Profile</span><h2 id="about-heading">About</h2></div>
 				<div class="about">
-					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href="/projects/ostrich/">Ostrich</a> and <a href={kenyaOne}>Kenya-One</a>, open-source aircraft design projects rooted in my studies at the Aerospace Department of the Technical University of Kenya.</p>
+					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href="/projects/ostrich/">Ostrich</a> (formerly Kenya-One), an open-source aircraft design project that began in the Aerospace Department at the Technical University of Kenya.</p>
 					<p>I also build <a href="/projects/kurazetu/">KuraZetu</a>, where Kenyans can check election results from their polling stations, and <a href="/projects/anga-utm/">AngaUTM</a> for drone airspace management. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
 				</div>
 			</div>
@@ -240,7 +239,7 @@ const structuredData = {
 				<article>
 					<h3><a href="/projects/ostrich/">Ostrich</a></h3>
 					<div>
-						<p>Open-source aircraft design software for conceptual sizing, aerodynamics, lifting-line theory, and performance analysis—written in TypeScript.</p>
+						<p>Open-source aircraft design software (formerly Kenya-One) to estimate take-off weight, wing area, aerodynamics, and performance—exploring how assumptions change between general aviation aircraft and drones.</p>
 						<p><a href="/projects/ostrich/">Project overview</a> · <a href={ostrich}>GitHub repository</a></p>
 					</div>
 				</article>
@@ -258,10 +257,6 @@ const structuredData = {
 						<p>In <a href="https://github.com/canonical/ulwazi/pull/252">Ulwazi</a>, the documentation theme, I hid the “On this page” menu when there are no subheadings.</p>
 					</div>
 				</article>
-				<article>
-					<h3><a href={kenyaOne}>Kenya-One <Icon name="external" /></a></h3>
-					<p>I use Kenya-One to estimate take-off weight and wing area. I’m exploring which assumptions change when designing drones instead of general aviation aircraft.</p>
-				</article>
 			</div>
 		</section>
 
@@ -278,7 +273,7 @@ const structuredData = {
 						<a class="project" href={url}>
 							<img src={'/' + image + '.webp'} {width} {height} {alt} loading="lazy" decoding="async" />
 							{image === 'kenya-one' && (
-								<img src="/kenya-one-sizing.webp" width="960" height="765" loading="lazy" decoding="async" alt="Kenya-One weight sizing plot comparing four methods" />
+								<img src="/kenya-one-sizing.webp" width="960" height="765" loading="lazy" decoding="async" alt="Ostrich weight sizing plot comparing four aircraft design methods" />
 							)}
 							<h3>{title} {url.startsWith('http') && <Icon name="external" />}</h3>
 							<p>{copy}</p>
