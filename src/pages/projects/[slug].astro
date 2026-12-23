@@ -34,6 +34,8 @@ const projectNode: Record<string, unknown> = {
 		name: 'Geoffrey Nyaga',
 		url: 'https://geoffreynyaga.com/',
 	},
+	...(project.operatingSystem ? { operatingSystem: project.operatingSystem } : {}),
+	...(project.offers ? { offers: project.offers } : {}),
 	...(project.codeRepository ? { codeRepository: project.codeRepository } : {}),
 	...(project.programmingLanguage ? { programmingLanguage: project.programmingLanguage } : {}),
 	...(project.image ? { image: `https://geoffreynyaga.com${project.image.src}` } : {}),
@@ -86,9 +88,9 @@ const structuredData = {
 			</a>
 			<nav aria-label="Primary">
 				<a href="/#work">Work</a>
-				<a href="/#projects">Projects</a>
 				<a href="/projects/kurazetu/">KuraZetu</a>
 				<a href="/projects/ostrich/">Ostrich</a>
+				<a href="/projects/adam/">ADAM</a>
 				<a href="/projects/anga-utm/">AngaUTM</a>
 			</nav>
 		</div>
@@ -114,7 +116,13 @@ const structuredData = {
 							<a class="primary" href={project.externalUrl}>
 								{project.externalLabel} <Icon name="external" />
 							</a>
-							<a href="/#projects">All projects</a>
+							{project.secondaryUrl ? (
+								<a href={project.secondaryUrl}>
+									{project.secondaryLabel} <Icon name="external" />
+								</a>
+							) : (
+								<a href="/#projects">All projects</a>
+							)}
 						</div>
 					</div>
 
@@ -127,8 +135,18 @@ const structuredData = {
 								alt={project.image.alt}
 								decoding="async"
 							/>
-						) : (
+						) : project.slug === 'ostrich' ? (
 							<Aircraft href={project.externalUrl} />
+						) : (
+							<div class="sheet-card">
+								<div class="notation">System Brief</div>
+								<p class="sheet-title">{project.name}</p>
+								<p class="sheet-copy">{project.summary}</p>
+								<div class="sheet-meta">
+									<span>{project.category}</span>
+									<span>{project.externalUrl.replace(/^https?:\/\/|\/$/g, '')}</span>
+								</div>
+							</div>
 						)}
 					</div>
 				</div>
@@ -216,6 +234,35 @@ const structuredData = {
 		width: 100%;
 		height: auto;
 		border: 1px solid var(--hair);
+	}
+	.sheet-card {
+		border: 1px solid var(--hair);
+		padding: 2rem;
+		background: #ffffff66;
+		display: grid;
+		gap: 1rem;
+	}
+	.sheet-title {
+		font-size: clamp(28px, 3vw, 40px);
+		font-weight: 600;
+		color: var(--ink);
+		line-height: 1.1;
+	}
+	.sheet-copy {
+		font-size: 17px;
+		margin: 0;
+	}
+	.sheet-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+		padding-top: 1rem;
+		border-top: 1px solid var(--hair);
+		font: 12px/1.4 var(--mono);
+		text-transform: uppercase;
+		letter-spacing: .08em;
+		color: var(--blue);
 	}
 	.spec-box {
 		border: 1px solid var(--hair);

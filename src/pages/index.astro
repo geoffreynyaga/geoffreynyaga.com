@@ -9,7 +9,9 @@ import { topProjects } from '../data/topProjects';
 const github = 'https://github.com/geoffreynyaga';
 const channel = 'https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg';
 const kuraZetu = 'https://kurazetu.com/';
+const ostrichSite = 'https://ostrich.geoffreynyaga.com/';
 const ostrich = github + '/ostrich';
+const adamSite = 'https://adam.geoffreynyaga.com/';
 const angaUtm = github + '/ANGA-UTM';
 const nav = ['About', 'Work', 'Drones', 'Projects', 'YouTube', 'Media'];
 
@@ -84,7 +86,7 @@ const structuredData = {
 			url: 'https://geoffreynyaga.com/',
 			name: 'Geoffrey Nyaga',
 			description:
-				'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, and AngaUTM.',
+				'Geoffrey Nyaga — aircraft designer, software engineer and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, ADAM, and AngaUTM.',
 			inLanguage: 'en',
 			publisher: { '@id': 'https://geoffreynyaga.com/#person' },
 		},
@@ -118,7 +120,7 @@ const structuredData = {
 			image: 'https://geoffreynyaga.com/og-image.png',
 			jobTitle: 'Aircraft Designer, Software Engineer & Technical Author',
 			description:
-				'Aircraft designer, software engineer, and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, and AngaUTM.',
+				'Aircraft designer, software engineer, and technical author in Nairobi, Kenya. Creator of KuraZetu, Ostrich, ADAM, and AngaUTM.',
 			address: {
 				'@type': 'PostalAddress',
 				addressLocality: 'Nairobi',
@@ -175,6 +177,8 @@ const structuredData = {
 					description: project.tagline,
 					applicationCategory: project.applicationCategory,
 					author: { '@id': 'https://geoffreynyaga.com/#person' },
+					...(project.operatingSystem ? { operatingSystem: project.operatingSystem } : {}),
+					...(project.offers ? { offers: project.offers } : {}),
 					...(project.codeRepository ? { codeRepository: project.codeRepository } : {}),
 					...(project.programmingLanguage ? { programmingLanguage: project.programmingLanguage } : {}),
 				},
@@ -220,8 +224,8 @@ const structuredData = {
 			<div class="wrap">
 				<div class="section-heading"><span class="notation">02 / Profile</span><h2 id="about-heading">About</h2></div>
 				<div class="about">
-					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href="/projects/ostrich/">Ostrich</a> (formerly Kenya-One), an open-source aircraft design project that began in the Aerospace Department at the Technical University of Kenya.</p>
-					<p>I also build <a href="/projects/kurazetu/">KuraZetu</a>, where Kenyans can check election results from their polling stations, and <a href="/projects/anga-utm/">AngaUTM</a> for drone airspace management. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
+					<p>How much will an aeroplane weigh? How big should its wings be? I work on those questions in <a href="/projects/ostrich/">Ostrich</a> (formerly Kenya-One), an open-source aircraft and drone design project that began in the Aerospace Department at the Technical University of Kenya.</p>
+					<p>I also build <a href="/projects/kurazetu/">KuraZetu</a> for citizen-led election tallies, <a href="/projects/adam/">ADAM</a> for ADHD-friendly AI productivity, and <a href="/projects/anga-utm/">AngaUTM</a> for drone airspace management. As a technical author at Canonical, I’ve written guides for people running Ubuntu virtual machines with Multipass.</p>
 				</div>
 			</div>
 		</section>
@@ -239,8 +243,15 @@ const structuredData = {
 				<article>
 					<h3><a href="/projects/ostrich/">Ostrich</a></h3>
 					<div>
-						<p>Open-source aircraft design software (formerly Kenya-One) to estimate take-off weight, wing area, aerodynamics, and performance—exploring how assumptions change between general aviation aircraft and drones.</p>
-						<p><a href="/projects/ostrich/">Project overview</a> · <a href={ostrich}>GitHub repository</a></p>
+						<p>Open-source aircraft and drone design software (formerly Kenya-One) to estimate take-off weight, wing area, aerodynamics, and performance.</p>
+						<p><a href="/projects/ostrich/">Project overview</a> · <a href={ostrichSite}>ostrich.geoffreynyaga.com</a> · <a href={ostrich}>GitHub</a></p>
+					</div>
+				</article>
+				<article>
+					<h3><a href="/projects/adam/">ADAM</a></h3>
+					<div>
+						<p>Outthink the Overwhelm—a free AI productivity companion built for ADHD that externalizes executive function across tasks, briefings, and focus sessions.</p>
+						<p><a href="/projects/adam/">Project overview</a> · <a href={adamSite}>adam.geoffreynyaga.com</a></p>
 					</div>
 				</article>
 				<article>

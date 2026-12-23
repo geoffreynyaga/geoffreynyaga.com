@@ -1,11 +1,12 @@
 # Geoffrey Nyaga
 
-> Aircraft designer, software engineer, and technical author based in Nairobi, Kenya. Creator of KuraZetu, Ostrich, and AngaUTM, with drone operations at Precision Drones and technical documentation work at Canonical (Ubuntu Multipass).
+> Aircraft designer, software engineer, and technical author based in Nairobi, Kenya. Creator of KuraZetu, Ostrich, ADAM, and AngaUTM, with drone operations at Precision Drones and technical documentation work at Canonical (Ubuntu Multipass).
 
 ## Featured Projects
 
 - [KuraZetu](https://geoffreynyaga.com/projects/kurazetu/): Citizen-led election results tally and polling station finder for Kenya ([live site](https://kurazetu.com/)).
-- [Ostrich](https://geoffreynyaga.com/projects/ostrich/): Open-source aircraft conceptual design and take-off weight estimation software (formerly Kenya-One, originating at the Technical University of Kenya) covering wing sizing, aerodynamics, lifting-line theory, and performance analysis ([GitHub](https://github.com/geoffreynyaga/ostrich)).
+- [Ostrich](https://geoffreynyaga.com/projects/ostrich/): Open-source conceptual aircraft and drone design software (formerly Kenya-One, originating at the Technical University of Kenya) covering take-off weight estimation, wing sizing, aerodynamics, lifting-line theory, and performance analysis ([live site](https://ostrich.geoffreynyaga.com/), [GitHub](https://github.com/geoffreynyaga/ostrich)).
+- [ADAM](https://geoffreynyaga.com/projects/adam/): "Outthink the Overwhelm" — a free AI productivity companion built for ADHD that externalizes executive function across daily briefings, tasks, focus sessions, and competing work contexts ([live site](https://adam.geoffreynyaga.com/), [docs](https://adam.geoffreynyaga.com/docs/)).
 - [AngaUTM](https://geoffreynyaga.com/projects/anga-utm/): Open-source Unmanned Traffic Management (UTM) and LAANC-inspired system for drone flight planning and airspace approvals, built with Python, Django, and GeoDjango ([GitHub](https://github.com/geoffreynyaga/ANGA-UTM)).
 
 ## Other Work

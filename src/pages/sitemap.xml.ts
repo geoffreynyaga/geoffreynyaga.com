@@ -23,7 +23,7 @@ const entries: SitemapEntry[] = [
 			{
 				loc: '/og-image.png',
 				title: 'Geoffrey Nyaga — Aircraft Design & Software Engineering',
-				caption: 'Geoffrey Nyaga portfolio featuring KuraZetu, Ostrich, and AngaUTM',
+				caption: 'Geoffrey Nyaga portfolio featuring KuraZetu, Ostrich, ADAM, and AngaUTM',
 			},
 			{
 				loc: '/kura-zetu.webp',
