@@ -1,0 +1,237 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import Aircraft from '../../components/Aircraft.astro';
+import { topProjects, type TopProject } from '../../data/topProjects';
+
+export function getStaticPaths() {
+	return topProjects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: TopProject;
+}
+
+const { project } = Astro.props;
+const others = topProjects.filter((p) => p.slug !== project.slug);
+const pageUrl = `https://geoffreynyaga.com/projects/${project.slug}/`;
+
+const projectNode: Record<string, unknown> = {
+	'@type': project.schemaType,
+	'@id': `${pageUrl}#project`,
+	name: project.name,
+	description: project.metaDescription,
+	url: project.externalUrl,
+	mainEntityOfPage: pageUrl,
+	applicationCategory: project.applicationCategory,
+	keywords: project.keywords.join(', '),
+	author: {
+		'@type': 'Person',
+		'@id': 'https://geoffreynyaga.com/#person',
+		name: 'Geoffrey Nyaga',
+		url: 'https://geoffreynyaga.com/',
+	},
+	...(project.codeRepository ? { codeRepository: project.codeRepository } : {}),
+	...(project.programmingLanguage ? { programmingLanguage: project.programmingLanguage } : {}),
+	...(project.image ? { image: `https://geoffreynyaga.com${project.image.src}` } : {}),
+};
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{
+					'@type': 'ListItem',
+					position: 1,
+					name: 'Geoffrey Nyaga',
+					item: 'https://geoffreynyaga.com/',
+				},
+				{
+					'@type': 'ListItem',
+					position: 2,
+					name: 'Projects',
+					item: 'https://geoffreynyaga.com/#projects',
+				},
+				{
+					'@type': 'ListItem',
+					position: 3,
+					name: project.name,
+					item: pageUrl,
+				},
+			],
+		},
+		projectNode,
+	],
+};
+---
+
+<Layout
+	title={project.metaTitle}
+	description={project.metaDescription}
+	canonicalPath={`/projects/${project.slug}/`}
+	ogImage={project.image?.src ?? '/og-image.png'}
+	ogImageAlt={project.image?.alt ?? `${project.name} — ${project.tagline}`}
+	ogType="article"
+	{structuredData}
+>
+	<header>
+		<div class="wrap bar">
+			<a class="brand" href="/" aria-label="Geoffrey Nyaga home">
+				GN <span>Engineering &amp; Software</span>
+			</a>
+			<nav aria-label="Primary">
+				<a href="/#work">Work</a>
+				<a href="/#projects">Projects</a>
+				<a href="/projects/kurazetu/">KuraZetu</a>
+				<a href="/projects/ostrich/">Ostrich</a>
+				<a href="/projects/anga-utm/">AngaUTM</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section id="top" aria-labelledby="project-title">
+			<div class="wrap project-hero">
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href="/">Home</a>
+					<span aria-hidden="true">/</span>
+					<a href="/#projects">Projects</a>
+					<span aria-hidden="true">/</span>
+					<span aria-current="page">{project.name}</span>
+				</nav>
+
+				<div class="project-grid">
+					<div class="identity">
+						<div class="notation">Drawing No. {project.drawingNo} · {project.category}</div>
+						<h1 id="project-title">{project.name}</h1>
+						<p>{project.tagline}</p>
+						<div class="actions">
+							<a class="primary" href={project.externalUrl}>
+								{project.externalLabel} <Icon name="external" />
+							</a>
+							<a href="/#projects">All projects</a>
+						</div>
+					</div>
+
+					<div class="visual">
+						{project.image ? (
+							<img
+								src={project.image.src}
+								width={project.image.width}
+								height={project.image.height}
+								alt={project.image.alt}
+								decoding="async"
+							/>
+						) : (
+							<Aircraft href={project.externalUrl} />
+						)}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-labelledby="overview-heading">
+			<div class="wrap">
+				<div class="section-heading">
+					<span class="notation">02 / Specification</span>
+					<h2 id="overview-heading">Overview</h2>
+				</div>
+				<div class="about">
+					<div>
+						{project.details.map((paragraph) => <p>{paragraph}</p>)}
+					</div>
+					<div class="spec-box">
+						<h3>Key capabilities</h3>
+						<ul>
+							{project.highlights.map((item) => <li>{item}</li>)}
+						</ul>
+						{project.programmingLanguage && (
+							<p class="stack">Primary language: <code>{project.programmingLanguage}</code></p>
+						)}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-labelledby="more-projects-heading">
+			<div class="wrap">
+				<div class="section-heading">
+					<span class="notation">03 / Related work</span>
+					<h2 id="more-projects-heading">Other featured projects</h2>
+					<a class="outbound" href="/">Back to portfolio</a>
+				</div>
+				{others.map((other) => (
+					<article>
+						<h3><a href={`/projects/${other.slug}/`}>{other.name}</a></h3>
+						<div>
+							<p>{other.summary}</p>
+							<p>
+								<a href={`/projects/${other.slug}/`}>Project overview</a>
+								{' · '}
+								<a href={other.externalUrl}>{other.externalLabel}</a>
+							</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<a class="contact" href="https://linkedin.com/in/geoffreynyaga" rel="me">
+				Contact me on LinkedIn <Icon name="external" />
+			</a>
+			<nav aria-label="External links">
+				<a href="/">Home</a>
+				<a href="https://github.com/geoffreynyaga" rel="me">GitHub</a>
+				<a href="https://www.youtube.com/channel/UCmGMFufi9groUEokVw9XGJg" rel="me">YouTube</a>
+				<a href="https://twitter.com/geoffreynyaga" rel="me">Twitter</a>
+			</nav>
+			<span>© {new Date().getFullYear()} Geoffrey Nyaga</span>
+		</div>
+	</footer>
+</Layout>
+
+<style>
+	.crumbs {
+		gap: 10px;
+		margin-bottom: 2rem;
+		font-size: 11px;
+	}
+	.crumbs a { padding-block: 0; color: var(--blue); }
+	.project-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(28px, 4vw, 56px);
+		align-items: center;
+	}
+	.visual img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--hair);
+	}
+	.spec-box {
+		border: 1px solid var(--hair);
+		padding: 1.5rem 1.75rem;
+		background: #ffffff52;
+	}
+	.spec-box h3 { margin-bottom: 1rem; font-size: 20px; }
+	.spec-box ul {
+		margin: 0;
+		padding-left: 1.2rem;
+		color: var(--muted);
+		display: grid;
+		gap: .55rem;
+	}
+	.stack { margin-top: 1.25rem; font-size: 15px; }
+	@media (max-width: 800px) {
+		.project-grid { grid-template-columns: 1fr; }
+	}
+</style>
