@@ -128,12 +128,10 @@ export const topProjects: TopProject[] = [
 		highlights: [
 			'Built specifically for ADHD and executive function support',
 			'Daily briefings, focus sessions, and multi-context task clarity',
-			'Free web application with documentation at adam.geoffreynyaga.com',
+			'Free web application at adam.geoffreynyaga.com',
 		],
 		externalUrl: 'https://adam.geoffreynyaga.com/',
 		externalLabel: 'Open ADAM',
-		secondaryUrl: 'https://adam.geoffreynyaga.com/docs/',
-		secondaryLabel: 'Read docs',
 		schemaType: 'WebApplication',
 		applicationCategory: 'ProductivityApplication',
 		operatingSystem: 'Web',
